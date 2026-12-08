@@ -1,22 +1,80 @@
 <!DOCTYPE html>
-<html lang="fr">
-
+<html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GestiShop — Gestion du catalogue</title>
-    <link rel="stylesheet" href="css/style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
-    <header class="nav"> <a class="nav__logo" href="#/produits">Gesti<strong>Shop</strong></a>
-        <nav id="nav-liens" aria-label="Navigation principale"></nav>
-        <div id="nav-compte" class="nav__compte"></div>
-    </header>
-    <main id="app" class="conteneur"></main> <!-- les écrans sont injectés ici -->
-    <div id="toasts" class="toasts" aria-live="polite"></div>
-    <dialog id="modale" class="modale"></dialog>
-    <script type="module" src="js/main.js"></script>
-</body>
+    <div id="container">
+        <h1>GESTISHOP</h1>
+        <div id="formulaire">
+            <div class="form">
+        <div id="champ">
+        <label for="nom">Nom du produit:</label>
+        <input type="text" id="nom" placeholder="Ex: Souris">
+        </div>
+        <div id="champ">
+        <label for="categorie">Catégorie du produit:</label>
+        <select id="categorieSelect">
+            <option value="default" selected>--Choisir--</option>
+            <option value="informatique">Informatique</option>
+            <option value="telephonie">Téléphonie</option>
+            <option value="bureautique">Bureatique</option>
+        </select>
+        </div>
+        <div id="champ">
+        <label for="prix">Prix du produit:</label>
+        <input type="number" id="prix" placeholder="Ex: 5000" min="0">
+        </div>
+        <div id="champ">
+        <label for="stock">Quantité du produit:</label>
+        <input type="number" id="stock" placeholder="Ex: 10" min="0">
+        </div>
+        <div id="champ">
+        <label for="note">Note (0 à 5):</label>
+        <input type="number" id="note" placeholder="Ex: 3" min="0" max="5">
+        </div>
+        </div>
+        <div id="boutons">
+        <button id="add" type="submit">Ajouter</button>
+        <button id="cancel" type="reset">Annuler</button>
+        </div>
+        </div>
+        <div id="search">
+        <input type="text" id="searchInput" placeholder="Rechercher un produit">
+        <select id="searchCategorie">
+            <option value="" selected>--Filtrer--</option>
+            <option value="informatique">Informatique</option>
+            <option value="telephonie">Téléphonie</option>
+            <option value="bureautique">Bureatique</option>
+        </select>
+        </div>
+        <div id="tableau">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Nom</th>
+                    <th>Catégorie</th>
+                    <th>Prix</th>
+                    <th>Quantité</th>
+                    <th>Note</th>
+                    <th>Total</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="liste">
 
+            </tbody>
+        </table>
+        </div>
+        <div id="stats">
+            <!-- Les stats -->
+        </div>
+        <button id="resetAll" type="button">Réinitialiser</button>
+    </div>
+</body>
+<script type="module" src="js/main.js"></script>
 </html>

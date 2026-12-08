@@ -60,8 +60,7 @@ export
                                 :
                                 ""
                             ;
-                        return
-                        `<a class=
+                        return `<a class=
 "nav__lien ${actif}"
 href=
 "${href}"

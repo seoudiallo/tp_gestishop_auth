@@ -56,4 +56,11 @@ export
     validerProduit = ({ nom, categorie, prix, stock, note }) => {
         // TODO : nom ≥ 2 caractères, catégorie obligatoire,
         // prix entier > 0, stock entier ≥ 0, note entre 0 et 5
+        const erreurs = {};
+        if (nom.trim().length < 2) erreurs.nom = "Au moins 2 caractères.";
+        if (!categorie) erreurs.categorie = "Choisissez une catégorie.";
+        if (!Number.isInteger(prix) || prix <= 0) erreurs.prix = "Entier strictement positif.";
+        if (!Number.isInteger(stock) || stock < 0) erreurs.stock = "Doit être un entier ≥ 0.";
+        if (Number.isNaN(note) || note < 0 || note > 5) erreurs.note = "Entre 0 et 5.";
+        return erreurs
     };

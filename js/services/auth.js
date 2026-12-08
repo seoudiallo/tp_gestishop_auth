@@ -36,12 +36,7 @@ export
             (!
             estConnecte
                 ())
-            throw
-        new
-            Error
-            (
-                "Action réservée aux utilisateurs connectés."
-            );
+            throw new Error("Action réservée aux utilisateurs connectés.");
     };
 export
     const
@@ -62,12 +57,7 @@ export
             (users.
                 some
                 ((u) => u.email === emailNormalise)) {
-            throw
-            new
-                Error
-                (
-                    "Un compte existe déjà avec cet email."
-                );
+            throw new Error("Un compte existe déjà avec cet email.");
             // RG02
         }
         // RG04 + RG05 : le rôle admin n'est accordé QUE si un admin est connecté
@@ -113,6 +103,22 @@ export
         // TODO 3 : retirer le mot de passe grâce au REST :
         // const { motDePasse: _mdp, ...session } = utilisateur;
         // TODO 4 : enregistrer la session (KEYS.SESSION) puis la retourner
+        const emailNormalise = email.trim().toLowerCase();
+
+        // TODO 1 : retrouver l'utilisateur (email normalisé ET mot de passe identiques)
+        const utilisateur = lire(KEYS.USERS).find(
+            (u) => u.email === emailNormalise && u.motDePasse === motDePasse
+        );
+
+        // TODO 2 : introuvable => erreur générique
+        if (!utilisateur) throw new Error("Email ou mot de passe incorrect.");
+
+        // TODO 3 : retirer le mot de passe grâce au REST
+        const { motDePasse: _mdp, ...session } = utilisateur;
+
+        // TODO 4 : enregistrer la session puis la retourner
+        ecrire(KEYS.SESSION, session);
+        return session;
     };
 export
     const

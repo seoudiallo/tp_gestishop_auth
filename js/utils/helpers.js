@@ -21,7 +21,7 @@ export
         ).
         replace
         (
-            /[̀[̀ -ͯ-ͯ ]/g
+            /[\u0300-\u036f]/g
             ,
             ""
         ).
@@ -94,8 +94,7 @@ export
                             append
                             (...enfants);
         // SPREAD
-        return
-        noeud;
+        return noeud;
     };
 export
     const

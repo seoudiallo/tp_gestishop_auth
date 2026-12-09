@@ -1,142 +1,104 @@
-// js/ui/authView.js (extrait) — branchement du formulaire d'inscription
-import { inscrire, connecter }
-    from
-    "../services/auth.js"
-    ;
-import { validerInscription }
-    from
-    "../utils/validators.js"
-    ;
-import { toast }
-    from
-    "../utils/helpers.js"
-    ;
-const
-    afficherErreurs = (form, erreurs) => {
-        form.
-            querySelectorAll
-            (
-                "[data-erreur]"
-            ).
-            forEach
-            ((p) => (p.textContent =
-                ""
-            )); Object.
-                entries
-                (erreurs).
-                forEach
-                (([champ, message]) => {
-                    form.
-                        querySelector
-                        (`[data-erreur=
-"${champ}"
-]`).textContent = message;
-                });
-    };
-const
-    brancherInscription = (form) => {
-        form.
-            addEventListener
-            (
-                "submit"
-                , (event) => {
-                    event.
-                        preventDefault
-                        ();
-                    const
-                        donnees = Object.
-                            fromEntries
-                            (
-                                new
-                                    FormData
-                                    (form));
-                    const
-                        { confirmation, ...compte } = donnees;
-                    // REST : on écarte la confirmation
-                    const
-                        erreurs =
-                            validerInscription
-                                (donnees);
-                    afficherErreurs
-                        (form, erreurs);
-                    if
-                        (Object.
-                            keys
-                            (erreurs).length >
-                        0
-                    )
-                        return
-                            ;
-                    try {
-                        inscrire
-                            (compte);
-                        // rôle forcé à "user" côté service
-                        connecter
-                            (compte.email, compte.motDePasse);
-                        // connexion automatique (UX)
-                        toast
-                            (`Bienvenue ${compte.prenom} !`); location.hash =
-                                "#/produits"
-                            ;
-                    }
-                    catch
-                    ({ message }) {
-                        // DESTRUCTURING de l'erreur
-                        afficherErreurs
-                            (form, { email: message });
-                    }
-                });
-    };
+import { connecter, inscrire } from "../services/auth.js";
+import { validerInscription } from "../utils/validators.js";
+import { toast } from "../utils/helpers.js";
 
-export function afficherInscription(conteneur){
-    conteneur.innerHTML = `
-        <h2>Inscription</h2>
-        <form id="form-inscription">
-            <div class="form-group">
-                <label for="prenom">Prénom</label>
-                <input type="text" id="prenom" name="prenom" required>
-                <p class="message-formulaire" data-erreur="prenom"></p>
-            </div>
-            <div class="form-group">
-                <label for="nom">Nom</label>
-                <input type="text" id="nom" name="nom" required>
-                <p class="message-formulaire" data-erreur="nom"></p>
-            </div>
-            <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" required>
-                <p class="message-formulaire" data-erreur="email"></p>
-            </div>
-            <div class="form-group">
-                <label for="motDePasse">Mot de passe</label>
-                <input type="password" id="motDePasse" name="motDePasse" required>
-                <p class="message-formulaire" data-erreur="motDePasse"></p>
-            </div>
-            <div class="form-group">
-                <label for="confirmation">Confirmer le mot de passe</label>
-                <input type="password" id="confirmation" name="confirmation" required>
-                <p class="message-formulaire" data-erreur="confirmation"></p>
-            </div>
-            <button type "submit" class "btn btn--primary">S'inscrire</button>
-        </form>
-    `;
-}
+const afficherErreurs = (form, erreurs) => {
+    form.querySelectorAll("[data-erreur]").forEach((element) => {
+        element.textContent = erreurs[element.dataset.erreur] ?? "";
+    });
+};
 
-export function afficherConnexion(conteneur){
+export const afficherInscription = (conteneur) => {
     conteneur.innerHTML = `
-        <h2>Connexion</h2>
-        <form id="form-connexion">
-            <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" required>
-                <p class="message-formulaire" data-erreur="email"></p>
-            </div>
-            <div class="form-group">
-                <label for="motDePasse">Mot de passe</label>
-                <input type="password" id="motDePasse" name="motDePasse" required>
-                <p class="message-formulaire" data-erreur="motDePasse"></p>
-            </div>
-            <button type="submit" class="btn btn--primary">Se connecter</button>
-        </form>
+        <section class="carte carte-auth">
+            <h1>Créer un compte</h1>
+            <p>Inscrivez-vous pour gérer les produits et les catégories.</p>
+            <form id="form-inscription" class="form-grille form-grille--verticale">
+                <div class="champ">
+                    <label for="inscription-prenom">Prénom</label>
+                    <input id="inscription-prenom" name="prenom" autocomplete="given-name" required minlength="2">
+                    <p class="erreur" data-erreur="prenom"></p>
+                </div>
+                <div class="champ">
+                    <label for="inscription-nom">Nom</label>
+                    <input id="inscription-nom" name="nom" autocomplete="family-name" required minlength="2">
+                    <p class="erreur" data-erreur="nom"></p>
+                </div>
+                <div class="champ">
+                    <label for="inscription-email">Email</label>
+                    <input id="inscription-email" name="email" type="email" autocomplete="email" required>
+                    <p class="erreur" data-erreur="email"></p>
+                </div>
+                <div class="champ">
+                    <label for="inscription-mot-de-passe">Mot de passe</label>
+                    <input id="inscription-mot-de-passe" name="motDePasse" type="password" autocomplete="new-password" required>
+                    <p class="erreur" data-erreur="motDePasse"></p>
+                </div>
+                <div class="champ">
+                    <label for="inscription-confirmation">Confirmer le mot de passe</label>
+                    <input id="inscription-confirmation" name="confirmation" type="password" autocomplete="new-password" required>
+                    <p class="erreur" data-erreur="confirmation"></p>
+                </div>
+                <button class="btn btn--primary" type="submit">Créer mon compte</button>
+            </form>
+            <p class="lien-formulaire">Déjà inscrit ? <a href="#/connexion">Se connecter</a></p>
+        </section>
     `;
-}
+
+    const form = conteneur.querySelector("#form-inscription");
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const donnees = Object.fromEntries(new FormData(form));
+        const erreurs = validerInscription(donnees);
+        afficherErreurs(form, erreurs);
+        if (Object.keys(erreurs).length) {
+            return;
+        }
+
+        try {
+            inscrire(donnees);
+            connecter(donnees.email, donnees.motDePasse);
+            toast(`Bienvenue ${donnees.prenom.trim()} !`);
+            location.hash = "#/produits";
+        } catch (error) {
+            afficherErreurs(form, { email: error.message });
+        }
+    });
+};
+
+export const afficherConnexion = (conteneur) => {
+    conteneur.innerHTML = `
+        <section class="carte carte-auth">
+            <h1>Connexion</h1>
+            <p>Connectez-vous pour gérer le catalogue.</p>
+            <form id="form-connexion" class="form-grille form-grille--verticale">
+                <div class="champ">
+                    <label for="connexion-email">Email</label>
+                    <input id="connexion-email" name="email" type="email" autocomplete="username" required>
+                    <p class="erreur" data-erreur="email"></p>
+                </div>
+                <div class="champ">
+                    <label for="connexion-mot-de-passe">Mot de passe</label>
+                    <input id="connexion-mot-de-passe" name="motDePasse" type="password" autocomplete="current-password" required>
+                    <p class="erreur" data-erreur="motDePasse"></p>
+                </div>
+                <button class="btn btn--primary" type="submit">Se connecter</button>
+            </form>
+            <p class="identifiants-demo">Compte démo : admin@gestishop.local / Admin1234</p>
+            <p class="lien-formulaire">Pas encore de compte ? <a href="#/inscription">Créer un compte</a></p>
+        </section>
+    `;
+
+    const form = conteneur.querySelector("#form-connexion");
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const donnees = Object.fromEntries(new FormData(form));
+        try {
+            connecter(donnees.email, donnees.motDePasse);
+            toast("Connexion réussie.");
+            location.hash = "#/produits";
+        } catch (error) {
+            afficherErreurs(form, { email: error.message });
+        }
+    });
+};

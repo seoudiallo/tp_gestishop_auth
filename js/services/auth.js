@@ -28,6 +28,8 @@ export
             ()?.role ===
         "admin"
     ;
+export const listerUtilisateurs = () =>
+    lire(KEYS.USERS).map(({ motDePasse, ...utilisateur }) => utilisateur);
 // Garde côté service : même si un bouton est affiché par erreur, l'action est refusée
 export
     const
@@ -36,12 +38,7 @@ export
             (!
             estConnecte
                 ())
-            throw
-        new
-            Error
-            (
-                "Action réservée aux utilisateurs connectés."
-            );
+            throw new Error("Action réservée aux utilisateurs connectés.");
     };
 export
     const
@@ -62,12 +59,7 @@ export
             (users.
                 some
                 ((u) => u.email === emailNormalise)) {
-            throw
-            new
-                Error
-                (
-                    "Un compte existe déjà avec cet email."
-                );
+            throw new Error("Un compte existe déjà avec cet email.");
             // RG02
         }
         // RG04 + RG05 : le rôle admin n'est accordé QUE si un admin est connecté
@@ -102,17 +94,25 @@ export
         ecrire
             (KEYS.USERS, [...users, utilisateur]);
         // SPREAD
-        return
-        utilisateur;
+        return utilisateur;
     };
 export
     const
     connecter = (email, motDePasse) => {
-        // TODO 1 : retrouver l'utilisateur (email normalisé ET mot de passe identiques)
-        // TODO 2 : introuvable => throw new Error("Email ou mot de passe incorrect.")
-        // TODO 3 : retirer le mot de passe grâce au REST :
-        // const { motDePasse: _mdp, ...session } = utilisateur;
-        // TODO 4 : enregistrer la session (KEYS.SESSION) puis la retourner
+        const emailNormalise = email.trim().toLowerCase();
+        const utilisateur = lire(KEYS.USERS).find(
+            (compte) =>
+                compte.email === emailNormalise &&
+                compte.motDePasse === motDePasse
+        );
+
+        if (!utilisateur) {
+            throw new Error("Email ou mot de passe incorrect.");
+        }
+
+        const { motDePasse: motDePasseIgnore, ...session } = utilisateur;
+        ecrire(KEYS.SESSION, session);
+        return session;
     };
 export
     const

@@ -350,3 +350,56 @@ body {
     align-items: stretch;
   }
 }
+
+.categories-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+  gap: 20px;
+  align-items: start;
+}
+
+.tableau-categories,
+.formulaire-categorie {
+  min-width: 0;
+  padding: 20px;
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+}
+
+.tableau-categories h2,
+.formulaire-categorie h2 {
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+
+.formulaire-categorie label {
+  display: block;
+  margin: 12px 0 5px;
+  color: #495057;
+  font-size: 14px;
+}
+
+.formulaire-categorie input,
+.formulaire-categorie textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #ced4da;
+  border-radius: 5px;
+  font: inherit;
+}
+
+.formulaire-categorie textarea {
+  resize: vertical;
+}
+
+.actions-formulaire {
+  display: flex;
+  gap: 8px;
+}
+
+@media (max-width: 800px) {
+  .categories-layout {
+    grid-template-columns: 1fr;
+  }
+}

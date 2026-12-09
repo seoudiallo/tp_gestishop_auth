@@ -68,15 +68,46 @@ export
             (KEYS.CATEGORIES, [...categories, categorie]);
         return
         categorie;
-    }; export
-    const
-    modifierCategorie = (id, { libelle, description }) => {
+    }; 
+    
+export
+    const modifierCategorie = (id, { libelle, description }) => {
         // TODO : exigerConnexion(), puis map + SPREAD : { ...c, libelle, description }
+        exigerConnexion();
+        categories = listerCategories();
+        const categorie = categories.find((c) => c.id === id);
+        if (!categorie) throw new Error("Catégorie introuvable.");
+        categorie.libelle = libelle.trim();
+        categorie.description = description;
+        ecrire(KEYS.CATEGORIES, categories);
+        return categorie;
         // Attention : le code ne change JAMAIS (les produits y font référence) — RG09
     };
+
 export
     const
-    supprimerCategorie = (id) => {
-        // TODO : retrouver la catégorie, refuser si compterProduits(code) > 0 — RG08
-        // sinon filter() puis ecrire()
-    };
+    recupererCategorie = (id) => {
+    exigerConnexion();
+
+    const categories = listerCategories();
+
+    const categorie = categories.find((c) => c.id === id);
+
+    if (!categorie) {
+        throw new Error("Catégorie introuvable.");
+    }
+
+    if (compterProduits(categorie.code) > 0) {
+        throw new Error(
+            "Impossible de supprimer une catégorie qui contient des produits."
+        );
+    }
+
+    const nouvellesCategories = categories.filter(
+        (c) => c.id !== id
+    );
+
+    ecrire(KEYS.CATEGORIES, nouvellesCategories);
+
+    return true;
+};

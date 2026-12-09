@@ -9,7 +9,7 @@ import { exigerConnexion }
     ;
 import { listerCategories }
     from
-    "./categories.js"
+    "./categorie.js"
     ;
 import { nextId }
     from
@@ -48,24 +48,14 @@ export
             (categories.length ===
             0
         ) {
-            throw
-            new
-                Error
-                (
-                    "Impossible : créez d'abord au moins une catégorie."
-                );
+            throw new Error("Impossible : créez d'abord au moins une catégorie.");
             // RG11
         }
         if
             (!categories.
                 some
                 (({ code }) => code === donnees.categorie)) {
-            throw
-            new
-                Error
-                (
-                    "La catégorie choisie n'existe pas."
-                );
+            throw new Error("La catégorie choisie n'existe pas.");
             // RG12
         }
         const
@@ -81,26 +71,34 @@ export
         // SPREAD
         ecrire
             (KEYS.PRODUITS, [...produits, produit]);
-        return
-        produit;
+        return produit;
     };
 export
     const
     modifierProduit = (id, modifications) => {
         exigerConnexion
             ();
-        const
-            produits =
-                lire
-                    (KEYS.PRODUITS).
-                    map
-                    ((p) => p.id === id ? { ...p, ...modifications, id } : p);
-        // id protégé
-        ecrire
-            (KEYS.PRODUITS, produits);
+        const produits = lire(KEYS.PRODUITS);
+        if (!produits.some((produit) => produit.id === id)) {
+            throw new Error("Produit introuvable.");
+        }
+        if (!listerCategories().some(({ code }) => code === modifications.categorie)) {
+            throw new Error("La catégorie choisie n'existe pas.");
+        }
+
+        const produitsModifies = produits.map((produit) =>
+            produit.id === id ? { ...produit, ...modifications, id } : produit
+        );
+        ecrire(KEYS.PRODUITS, produitsModifies);
     };
 export
     const
     supprimerProduit = (id) => {
         // TODO : exigerConnexion() puis filter() + ecrire()
+        exigerConnexion();
+        const produits = lire(KEYS.PRODUITS);
+        if (!produits.some((p) => p.id === id)) {
+            throw new Error("Produit introuvable.");
+        }
+        ecrire(KEYS.PRODUITS, produits.filter((p) => p.id !== id));
     };

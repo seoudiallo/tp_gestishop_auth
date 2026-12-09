@@ -1,23 +1,27 @@
-export const KEYS = Object.freeze({
-  USERS: "gs_users",
-  SESSION: "gs_session",
-  CATEGORIES: "gs_categories",
-  PRODUITS: "gs_produits",
-});
-
-// Lire : texte -> données (valeur par défaut si rien ou si abîmé)
-export const lire = (cle, valeurParDefaut = []) => {
-  const brut = localStorage.getItem(cle);
-  if (brut === null) return valeurParDefaut;
-  try {
-    return JSON.parse(brut);
-  } catch {
-    console.warn(`Donnée corrompue pour ${cle} : valeur par défaut utilisée.`);
-    return valeurParDefaut;
-  }
+export const KEYS = {
+    PRODUITS: "gestishop.produits",
+    CATEGORIES: "gestishop.categories",
+    USERS: "gestishop.users",
+    SESSION: "gestishop.session"
 };
 
-// Écrire : données -> texte
-export const ecrire = (cle, valeur) => localStorage.setItem(cle, JSON.stringify(valeur));
+export const lire = (cle, valeurParDefaut = []) => {
+    const valeur = localStorage.getItem(cle);
+    if (valeur === null) {
+        return valeurParDefaut;
+    }
 
-export const supprimer = (cle) => localStorage.removeItem(cle);
+    try {
+        return JSON.parse(valeur);
+    } catch {
+        throw new Error(`Les données locales « ${cle} » sont illisibles.`);
+    }
+};
+
+export const ecrire = (cle, valeur) => {
+    localStorage.setItem(cle, JSON.stringify(valeur));
+};
+
+export const supprimer = (cle) => {
+    localStorage.removeItem(cle);
+};

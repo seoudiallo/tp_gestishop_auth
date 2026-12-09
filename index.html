@@ -2,21 +2,101 @@
 <html lang="fr">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GestiShop — Gestion du catalogue</title>
-    <link rel="stylesheet" href="css/style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GestiShop - Produits</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-    <header class="nav"> <a class="nav__logo" href="#/produits">Gesti<strong>Shop</strong></a>
-        <nav id="nav-liens" aria-label="Navigation principale"></nav>
-        <div id="nav-compte" class="nav__compte"></div>
-    </header>
-    <main id="app" class="conteneur"></main> <!-- les écrans sont injectés ici -->
-    <div id="toasts" class="toasts" aria-live="polite"></div>
-    <dialog id="modale" class="modale"></dialog>
-    <script type="module" src="js/main.js"></script>
-</body>
 
+    <div class="conteneur">
+        <h1 class="titre">GestiShop - Produits</h1>
+
+        <section class="formulaire">
+            <form action="#" method="post">
+                <div class="grille-formulaire">
+                    <div class="champ">
+                        <label for="nom">Nom du produit</label>
+                        <input type="text" id="nom" name="nom" placeholder="ex. Souris sans fil" required minlength="2">
+                    </div>
+
+                    <div class="champ">
+                        <label for="categorie">Catégorie</label>
+                        <select id="categorie" name="categorie" required>
+                            <option value="" selected disabled>-- Choisir --</option>
+                            <option value="informatique">informatique</option>
+                            <option value="telephonie">telephonie</option>
+                            <option value="accessoires">accessoires</option>
+                        </select>
+                    </div>
+
+                    <div class="champ">
+                        <label for="prix">Prix (FCFA)</label>
+                        <input type="number" id="prix" name="prix" placeholder="ex. 7500" min="1" step="1" required>
+                    </div>
+
+                    <div class="champ">
+                        <label for="quantite">Quantité en stock</label>
+                        <input type="number" id="quantite" name="quantite" placeholder="ex. 45" min="0" step="1" required>
+                    </div>
+
+                    <div class="champ">
+                        <label for="note">Note (0 à 5)</label>
+                        <input type="number" id="note" name="note" placeholder="ex. 4.1" min="0" max="5" step="0.1" required>
+                    </div>
+                </div>
+
+                <div class="boutons-formulaire">
+                    <button type="submit" class="bouton btn-ajouter">Ajouter</button>
+                    <button type="reset" class="bouton btn-annuler">Annuler</button>
+                </div>
+                <p id="message-formulaire" class="message-formulaire" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <section class="barre-recherche">
+            <div class="zone-recherche">
+                <svg class="icone-loupe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="recherche" class="champ-recherche" placeholder="Rechercher un produit...">
+            </div>
+
+            <div class="zone-filtre">
+                <select id="filtre" class="filtre-categorie">
+                    <option value="" selected>Toutes les catégories</option>
+                    <option value="informatique">informatique</option>
+                    <option value="telephonie">telephonie</option>
+                    <option value="accessoires">accessoires</option>
+                </select>
+            </div>
+        </section>
+
+
+        <section class="zone-tableau">
+            <table class="tableau">
+                <thead>
+                    <tr>
+                        <th class="gauche" style="width: 4%;">#</th>
+                        <th class="gauche" style="width: 24%;">Nom</th>
+                        <th class="gauche" style="width: 14%;">Catégorie</th>
+                        <th class="droite" style="width: 11%;">Prix</th>
+                        <th class="droite" style="width: 10%;">Quantité</th>
+                        <th class="droite" style="width: 7%;">Note</th>
+                        <th class="droite" style="width: 12%;">Total</th>
+                        <th class="gauche" style="width: 18%;">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Données -->
+                </tbody>
+            </table>
+        </section>
+    </div>
+
+    <script src="js/produits-page.js" defer></script>
+</body>
 </html>
